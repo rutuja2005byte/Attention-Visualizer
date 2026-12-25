@@ -1,72 +1,61 @@
 # Attention Visualizer
 
-A simple interactive application to visualize the attention mechanism of BERT using attention heatmaps and token-level attention scores.
+An interactive application to explore how Transformers process context by visualizing real attention weights from pretrained BERT.
 
-![Screenshot 1](assets/img1.png)
+**Python · PyTorch · Hugging Face · Streamlit · Plotly**
 
-## Features
+## Project Preview
 
-- Enter custom text for analysis.
-- Extract attention weights using pretrained BERT.
-- Visualize attention through interactive heatmaps.
-- Explore token-level attention scores.
-- Select different transformer layers and attention heads.
-- Download attention matrices as CSV files.
+![Attention Heatmap](assets/img1.png)
 
-## Tech Stack
+- Explore BERT's 12 layers and 12 attention heads.
+- Analyze custom text using interactive attention heatmaps.
+- Inspect individual token attention and export matrices as CSV.
 
-- Python
-- PyTorch
-- Hugging Face Transformers (BERT)
-- Streamlit
-- Plotly
-- Pandas
+![Token-Level Attention](assets/img2.png)
+
+## How Attention Works
+
+![Scaled Dot-Product Attention](assets/img3.webp)
+
+- **Query (Q):** What information a token is looking for.
+- **Key (K):** What each token can match.
+- **Value (V):** The information combined using attention weights.
+
+The dot product measures query–key compatibility, scaling controls score magnitude, and softmax converts scores into normalized weights.
+
+Each heatmap row represents a query token and each column a key token. Higher weights indicate greater information mixing from that key, not necessarily greater importance to the model's final prediction.
+
+```text
+Input Text → Tokenization → BERT → Attention Weights → Visualization
+```
+
+## Run Locally
+
+```bash
+git clone https://github.com/rutuja2005byte/Attention-Visualizer.git
+cd Attention-Visualizer
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open `http://localhost:8501`. The first run downloads the pretrained model.
 
 ## Project Structure
 
 ```text
 Attention-Visualizer/
 ├── assets/
-│   ├── img1.png
-│   ├── img2.png
-│   └── img3.webp
-├── app.py
 ├── attention_visualizer.ipynb
+├── app.py
 ├── requirements.txt
 └── README.md
 ```
-![Screenshot 2](assets/img2.png)
 
+## Resources
 
-### Attention Mechanism
+[Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [BERT Base](https://huggingface.co/google-bert/bert-base-uncased) · [Hugging Face Transformers](https://huggingface.co/docs/transformers/)
 
-![Attention Formula](assets/img3.webp)
-
-
-## Installation
-
-```bash
-git clone https://github.com/rutuja2005byte/Attention-Visualizer.git
-
-cd Attention-Visualizer
-
-python -m venv .venv
-
-source .venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-## Run the Application
-
-```bash
-streamlit run app.py
-```
-
-## Model
-
-Uses the pretrained `google-bert/bert-base-uncased` model to extract attention weights.
-
-## License
-
-For educational and learning purposes.
+Built for learning and exploring Transformer internals.
